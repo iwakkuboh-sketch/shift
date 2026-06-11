@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>シフト希望 | おりーぶ庵</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+:root{
+  --gr:#2e7d32; --gr2:#388e3c; --gr-bg:#e8f5e9; --gr-bdr:#66bb6a;
+  --cream:#f7f6f2; --sand:#f0ede4; --bdr:#ddd8cc;
+  --text:#1a1a1a; --sub:#666; --white:#fff;
+  --m:#1b5e20; --m-bg:#c8e6c9; --m-bd:#4caf50;
+  --s:#bf360c; --s-bg:#ffe0b2; --s-bd:#ff8f00;
+  --b:#b71c1c; --b-bg:#ffcdd2; --b-bd:#e53935;
+  --sat:#0d47a1; --sat-bg:#e3f2fd;
+  --sun:#b71c1c; --sun-bg:#ffebee;
+  --hol-bg:#fce4ec;
+  --r:14px;
+}
+body{
+  font-family:-apple-system,'Hiragino Sans','Hiragino Kaku Gothic ProN',
+    'Yu Gothic','Meiryo',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+/* ヘッダー */
+.hdr{
+  background:var(--gr);
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+.hdr-logo{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.hdr-title{color:#fff;font-size:17px;font-weight:700}
+.hdr-sub{color:rgba(255,255,255,.72);font-size:11px;margin-top:2px}
+
+/* タブ */
+.tabs{display:flex;background:#1b5e20}
+.tab{
+  flex:1;padding:11px 0;
+  border:none;background:none;cursor:pointer;
+  color:rgba(255,255,255,.6);font-size:13px;font-weight:600;
+  font-family:inherit;
+  border-bottom:3px solid transparent;transition:.15s;
+}
+.tab.on{color:#fff;border-bottom-color:#a5d6a7}
+.tab:active{background:rgba(255,255,255,.08)}
+
+/* メイン */
+main{padding:16px 12px;max-width:560px;margin:0 auto}
+
+/* ステップバナー */
+.banner{
+  background:var(--gr);border-radius:var(--r);
+  padding:16px;margin-bottom:14px;
+}
+.banner h2{color:#fff;font-size:17px;font-weight:700;margin-bottom:4px}
+.banner p{color:rgba(255,255,255,.8);font-size:12px;line-height:1.5}
+.sbar{
+  display:flex;margin-top:12px;
+  background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;
+}
+.si{
+  flex:1;text-align:center;padding:8px 4px;
+  font-size:10px;font-weight:600;color:rgba(255,255,255,.6);
+}
+.si.on{background:rgba(255,255,255,.18);color:#fff}
+.si-n{display:block;font-size:17px;font-weight:800;margin-bottom:1px}
+.si.on .si-n{color:#a5d6a7}
+
+/* カード */
+.card{
+  background:var(--white);
+  border:1px solid var(--bdr);
+  border-radius:var(--r);
+  margin-bottom:12px;overflow:hidden;
+}
+.card-h{
+  background:var(--sand);padding:12px 16px;
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;gap:9px;
+}
+.card-hn{font-size:20px}
+.card-hl{font-size:14px;font-weight:700;color:var(--gr)}
+.card-hs{font-size:11px;color:var(--sub);margin-top:1px}
+.card-b{padding:16px}
+
+/* 入力 */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.lbl{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.req{color:#c62828;font-size:11px;margin-left:3px}
+.inp{
+  width:100%;font-size:19px;font-weight:500;font-family:inherit;
+  padding:14px 16px;border:2px solid var(--bdr);border-radius:11px;
+  background:#fff;color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;
+}
+.inp:focus{border-color:var(--gr2);box-shadow:0 0 0 3px rgba(56,142,60,.12)}
+.inp::placeholder{color:#bbb;font-size:15px}
+.period-row{display:flex;align-items:center;gap:8px}
+.period-row .inp{flex:1;font-size:15px;padding:13px 14px}
+.period-sep{font-size:16px;font-weight:700;color:var(--sub);flex-shrink:0}
+
+/* 凡例 */
+.legend{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.leg{
+  display:flex;align-items:center;gap:5px;
+  padding:7px 13px;border-radius:100px;
+  font-size:13px;font-weight:700;border:2px solid;
+}
+.leg.m{background:var(--m-bg);color:var(--m);border-color:var(--m-bd)}
+.leg.s{background:var(--s-bg);color:var(--s);border-color:var(--s-bd)}
+.leg.b{background:var(--b-bg);color:var(--b);border-color:var(--b-bd)}
+
+.hint-box{
+  background:var(--sand);border-radius:9px;
+  padding:9px 12px;font-size:12px;
+  color:var(--sub);margin-bottom:12px;line-height:1.5;
+}
+.cal-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.cal-period{font-size:15px;font-weight:700}
+.cal-days{font-size:12px;color:var(--sub)}
+
+/* カレンダー */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%;-webkit-user-select:none;user-select:none}
+.dow{text-align:center;font-size:11px;font-weight:700;padding:5px 0;color:var(--sub);min-width:0;overflow:hidden}
+.dow.sun{color:var(--sun)} .dow.sat{color:var(--sat)}
+.day{
+  height:50px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border-radius:9px;border:2px solid var(--bdr);
+  background:#fff;cursor:pointer;
+  transition:transform .1s,border-color .1s,background .1s;
+  overflow:hidden;touch-action:manipulation;
+  width:100%;box-sizing:border-box;min-width:0;
+}
+.day:active{transform:scale(.91)}
+.day.out{border-color:transparent;background:transparent;pointer-events:none}
+.day.sun{background:var(--sun-bg);border-color:#ffcdd2}
+.day.sat{background:var(--sat-bg);border-color:#bbdefb}
+.day.hol{background:var(--hol-bg);border-color:#f8bbd0}
+.day.vm{background:var(--m-bg);border-color:var(--m-bd)}
+.day.vs{background:var(--s-bg);border-color:var(--s-bd)}
+.day.vb{background:var(--b-bg);border-color:var(--b-bd)}
+.dn{font-size:10px;font-weight:600;color:var(--sub);line-height:1;margin-bottom:2px}
+.day.sun .dn{color:var(--sun)} .day.sat .dn{color:var(--sat)} .day.hol .dn{color:var(--sun)}
+.ds{font-size:20px;line-height:1;font-weight:700;min-height:21px}
+.day.vm .ds{color:var(--m)} .day.vs .ds{color:var(--s)} .day.vb .ds{color:var(--b)}
+
+/* カウンター */
+.counter{
+  display:flex;margin-top:12px;
+  border:1px solid var(--bdr);border-radius:10px;overflow:hidden;
+}
+.cnt{flex:1;text-align:center;padding:10px 4px;border-right:1px solid var(--bdr)}
+.cnt:last-child{border-right:none}
+.cn{display:block;font-size:24px;font-weight:800;line-height:1}
+.cl{font-size:10px;color:var(--sub);display:block;margin-top:3px}
+
+/* ボタン */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:16px;border-radius:12px;
+  font-size:17px;font-weight:700;font-family:inherit;
+  cursor:pointer;border:none;
+  transition:transform .1s,filter .1s;
+  margin-bottom:10px;touch-action:manipulation;
+}
+.btn:last-child{margin-bottom:0}
+.btn:active{transform:scale(.97);filter:brightness(.9)}
+.btn-gr{background:var(--gr);color:#fff;box-shadow:0 4px 16px rgba(46,125,50,.3)}
+.btn-ln{background:#06c755;color:#fff;box-shadow:0 4px 16px rgba(6,199,85,.3)}
+.btn-ol{background:#fff;color:var(--gr);border:2px solid var(--gr)}
+.btn-cl{background:#fff;color:#c62828;border:2px solid #ffcdd2;font-size:15px;padding:13px}
+.btn-sm{display:flex;gap:8px;margin-bottom:10px}
+.btn-sm .btn{margin-bottom:0;font-size:14px;padding:13px 8px}
+
+/* プレビュー */
+.preview{
+  background:var(--sand);border:1.5px solid var(--bdr);
+  border-radius:10px;padding:13px 15px;
+  font-size:13px;line-height:1.8;
+  white-space:pre-wrap;word-break:break-all;
+  max-height:180px;overflow-y:auto;
+  color:var(--text);margin-bottom:14px;
+}
+
+
+
+/* 管理者 */
+.pw-wrap{padding:36px 16px;text-align:center}
+.pw-icon{font-size:52px;margin-bottom:12px;display:block}
+.pw-title{font-size:20px;font-weight:700;margin-bottom:6px}
+.pw-sub{font-size:13px;color:var(--sub);margin-bottom:20px;line-height:1.6}
+.pw-inp{
+  text-align:center;letter-spacing:.4em;font-size:26px;
+  max-width:180px;margin:0 auto 18px;display:block;
+}
+.pw-err{color:#c62828;font-size:13px;margin-top:10px;display:none}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.agg{border-collapse:separate;border-spacing:0;font-size:12px;width:100%;min-width:460px}
+table.agg th,table.agg td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--bdr);border-right:1px solid var(--bdr);background:#fff}
+table.agg th:first-child,table.agg td:first-child{text-align:left;padding-left:10px;font-weight:600;position:sticky;left:0;background:#fafaf7;min-width:76px;z-index:1}
+table.agg thead th{background:var(--sand);font-weight:700;position:sticky;top:0;z-index:2;font-size:11px}
+table.agg thead th:first-child{z-index:3;background:var(--sand)}
+table.agg th.sat{color:var(--sat)} table.agg th.sun{color:var(--sun)}
+table.agg td.m{background:var(--m-bg);color:var(--m);font-weight:700}
+table.agg td.s{background:var(--s-bg);color:var(--s);font-weight:700}
+table.agg td.b{background:var(--b-bg);color:var(--b);font-weight:700}
+table.agg tr.sum td{background:var(--sand);font-weight:700}
+
+/* トースト */
+.toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%) translateY(40px);
+  background:#222;color:#fff;
+  padding:11px 22px;border-radius:100px;
+  font-size:13px;font-weight:600;
+  opacity:0;transition:.25s;pointer-events:none;z-index:300;
+  white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:var(--gr)} .toast.err{background:#c62828}
+
+.hidden{display:none!important}
+.day.has-comment::after{
+  content:"💬";position:absolute;top:1px;right:1px;
+  font-size:9px;line-height:1;
+}
+.comment-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:150;display:none;
+  align-items:center;justify-content:center;padding:16px;
+}
+.comment-modal.show{display:flex}
+.comment-box{
+  background:#fff;border-radius:18px;
+  padding:22px 18px;max-width:360px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+footer{text-align:center;padding:20px;color:var(--sub);font-size:11px;border-top:1px solid var(--bdr);margin-top:8px}
+
+/* レスポンシブ */
+@media(max-width:360px){
+  .day{height:44px!important} .ds{font-size:17px}
+  .btn{font-size:15px;padding:14px}
+}
+@media(min-width:480px){
+  .day{height:54px!important} .ds{font-size:22px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">🌿</div>
+  <div>
+    <div class="hdr-title">シフト希望フォーム</div>
+    <div class="hdr-sub">おりーぶ庵株式会社</div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab on" id="tab-input" onclick="switchMode('input')">📅 シフト希望</button>
+  <button class="tab" id="tab-admin" onclick="switchMode('admin')">📊 管理者メニュー</button>
+</div>
+
+<!-- ===== 職員入力 ===== -->
+<main id="view-input">
+
+  <div class="banner">
+    <h2>🌿 シフト希望</h2>
+    <p>3ステップで完了します。全部タップするだけです！</p>
+    <div class="sbar">
+      <div class="si on" id="s1"><span class="si-n">①</span>名前</div>
+      <div class="si" id="s2"><span class="si-n">②</span>日付</div>
+      <div class="si" id="s3"><span class="si-n">③</span>送信</div>
+    </div>
+  </div>
+
+  <!-- STEP1 -->
+  <div class="card">
+    <div class="card-h">
+      <span class="card-hn">①</span>
+      <div><div class="card-hl">お名前を入力</div><div class="card-hs">フルネームで入力してください</div></div>
+    </div>
+    <div class="card-b">
+      <div class="field">
+        <label class="lbl" for="empName">お名前<span class="req">（必須）</span></label>
+        <input class="inp" type="text" id="empName" placeholder="例：岩久保　太郎"
+          autocomplete="name" inputmode="text">
+      </div>
+      <div class="field">
+        <label class="lbl">対象期間</label>
+        <div class="period-row" style="pointer-events:none;opacity:0.7">
+          <input class="inp" type="date" id="dateStart" readonly tabindex="-1">
+          <span class="period-sep">〜</span>
+          <input class="inp" type="date" id="dateEnd" readonly tabindex="-1">
+        </div>
+        <p style="font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5">
+          ※ 対象期間は管理者が設定します。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP2 -->
+  <div class="card">
+    <div class="card-h">
+      <span class="card-hn">②</span>
+      <div><div class="card-hl">日付をタップして希望を選ぶ</div><div class="card-hs" style="font-weight:700;font-size:15px;color:var(--text)">タップするたびに記号が変わります</div></div>
+    </div>
+    <div class="card-b">
+      <div class="legend">
+        <div class="leg m">○ 出勤できる</div>
+        <div class="leg s">△ 要相談</div>
+        <div class="leg b">× 出勤できない</div>
+        <button onclick="openCommentModal(null)" style="
+          display:flex;align-items:center;gap:5px;
+          padding:7px 13px;border-radius:100px;
+          font-size:13px;font-weight:700;
+          background:#fff9c4;color:#f57f17;
+          border:2px solid #f9a825;
+          cursor:pointer;font-family:inherit;
+          -webkit-tap-highlight-color:transparent;
+        ">💬 コメント</button>
+      </div>
+      <div class="hint-box">👆 日付をタップ → ○ → △ → × → 空白 の順で変わります</div>
+      <div class="cal-meta">
+        <span class="cal-period" id="calRange">—</span>
+        <span class="cal-days" id="calCount">—</span>
+      </div>
+      <div class="cal" id="calGrid"></div>
+      <div class="counter">
+        <div class="cnt"><span class="cn" id="cnt-m" style="color:var(--m)">0</span><span class="cl">○ 出勤可</span></div>
+        <div class="cnt"><span class="cn" id="cnt-s" style="color:var(--s)">0</span><span class="cl">△ 要相談</span></div>
+        <div class="cnt"><span class="cn" id="cnt-b" style="color:var(--b)">0</span><span class="cl">× 不可</span></div>
+        <div class="cnt"><span class="cn" id="cnt-u" style="color:var(--sub)">0</span><span class="cl">未入力</span></div>
+      </div>
+      <div class="btn-sm" style="margin-top:12px">
+        <button class="btn btn-ol" onclick="allMaru()">○ 全日 出勤可にする</button>
+        <button class="btn btn-cl" onclick="clearAll()">🗑 クリア</button>
+      </div>
+      <button class="btn btn-ol" onclick="openCommentModal(null)" style="margin-top:8px;font-size:13px;padding:11px">
+        💬 日付を選んでコメントを追加
+      </button>
+      <div id="commentList" style="margin-top:8px;font-size:12px;color:var(--sub);line-height:1.8"></div>
+    </div>
+  </div>
+
+  <!-- STEP3 -->
+  <div class="card">
+    <div class="card-h">
+      <span class="card-hn">③</span>
+      <div><div class="card-hl">送信する</div><div class="card-hs">ボタンをタップすると送信完了！と表示されます</div></div>
+    </div>
+    <div class="card-b">
+      <div class="preview" id="preview">名前と日付を入力してから送信ボタンを押してください。</div>
+
+      <button class="btn" id="sendBtn" onclick="doSend()" style="
+        background:var(--gr);color:#fff;
+        font-size:20px;font-weight:700;
+        padding:20px;border-radius:14px;
+        box-shadow:0 6px 20px rgba(46,125,50,.35);
+        margin-top:10px;
+        width:100%;
+      ">📨　送　信</button>
+
+
+
+      <div id="sentDone" style="display:none;background:#e8f5e9;border-radius:12px;padding:20px;margin-top:12px;text-align:center">
+        <p style="font-size:22px;font-weight:800;color:var(--gr)">✅ 送信完了！</p>
+        <p style="font-size:13px;color:var(--sub);margin-top:6px">ご提出ありがとうございました🌿</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>© おりーぶ庵株式会社　シフト希望フォーム<br>Googleアカウント不要・アプリ不要</footer>
+</main>
+
+<!-- ===== 管理者 ===== -->
+<main class="hidden" id="view-admin">
+
+  <div class="card" id="pwCard">
+    <div class="card-b">
+      <div class="pw-wrap">
+        <span class="pw-icon">🔐</span>
+        <div class="pw-title">管理者専用画面</div>
+        <div class="pw-sub">パスコードを入力してください</div>
+        <input class="inp pw-inp" type="password" id="pwInput"
+          inputmode="numeric" maxlength="4" placeholder="••••"
+          onkeydown="if(event.key==='Enter')pwCheck()">
+        <button class="btn btn-gr" style="max-width:200px;margin:0 auto" onclick="pwCheck()">解除する</button>
+        <div class="pw-err" id="pwErr">パスコードが違います</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden" id="adminBody">
+
+    <!-- メニュー選択 -->
+    <div class="card" id="adminMenu">
+      <div class="card-h">
+        <span class="card-hn">🔓</span>
+        <div><div class="card-hl">管理者メニュー</div><div class="card-hs">操作を選んでください</div></div>
+      </div>
+      <div class="card-b">
+        <button class="btn btn-gr" onclick="showAdminSection('aggSection')" style="margin-bottom:12px">
+          📊　集計する（LINEテキストを解析）
+        </button>
+        <button class="btn btn-gr" onclick="showAdminSection('xlsxSection')" style="background:#1b5e20">
+          📂　Excelに転記する
+        </button>
+      </div>
+    </div>
+
+    <!-- 戻るボタン -->
+    <div class="hidden" id="backBtn" style="margin-bottom:12px">
+      <button class="btn btn-ol" onclick="showAdminSection(null)" style="font-size:14px;padding:11px">
+        ← メニューに戻る
+      </button>
+    </div>
+
+    <!-- 集計セクション -->
+    <div class="hidden" id="aggSection">
+
+      <div class="card">
+        <div class="card-h"><span class="card-hn">📅</span><div><div class="card-hl">集計期間</div></div></div>
+        <div class="card-b">
+          <div class="period-row">
+            <input class="inp" type="date" id="aDateStart">
+            <span class="period-sep">〜</span>
+            <input class="inp" type="date" id="aDateEnd">
+          </div>
+          <button class="btn btn-gr" onclick="applyAdminPeriod()" style="margin-top:12px;font-size:14px;padding:13px">
+            ✅ この期間をシフト希望に反映する
+          </button>
+          <div id="periodApplyMsg" style="margin-top:8px;font-size:12px;color:var(--gr);display:none">
+            ✅ シフト希望の期間を更新しました
+          </div>
+        </div>
+      </div>
+
+      <!-- 非表示データバッファ（loadFromGAS用） -->
+      <textarea id="pasteArea" style="display:none"></textarea>
+
+      <!-- スプレッドシートから読み込む -->
+      <div class="card">
+        <div class="card-h"><span class="card-hn">☁️</span>
+          <div><div class="card-hl">全員分を自動読み込み</div><div class="card-hs">GAS設定済みの場合</div></div>
+        </div>
+        <div class="card-b">
+          <button class="btn btn-gr" onclick="loadFromGAS()" style="font-size:17px">
+            ☁️　全員分を読み込んで集計する
+          </button>
+          <p style="font-size:11px;color:var(--sub);margin-top:8px;line-height:1.6">
+            💡 従業員が「送信」したデータが自動で読み込まれます。<br>
+            GASの設定が必要です（マニュアル参照）。
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card hidden" id="aggCard">
+        <div class="card-h"><span class="card-hn">📊</span>
+          <div><div class="card-hl">集計結果</div><div class="card-hs" id="aggMeta"></div></div>
+        </div>
+        <div class="card-b">
+          <div class="tbl-wrap"><table class="agg" id="aggTable"></table></div>
+          <button class="btn btn-gr" style="margin-top:14px" onclick="exportCsv()">📄 CSV（全員まとめて）ダウンロード</button>
+          <button class="btn btn-ol" onclick="copyTsv()">📋 TSVコピー（Excel貼付用）</button>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Excel転記セクション -->
+    <div class="hidden" id="xlsxSection">
+
+      <!-- 月間シフト希望表への転記 -->
+      <div class="card">
+        <div class="card-h">
+          <span class="card-hn">📂</span>
+          <div><div class="card-hl">月間シフト希望表に転記</div><div class="card-hs">○/×/△をSheet1に書き込み</div></div>
+        </div>
+        <div class="card-b">
+          <div id="xlsxAggCheck" style="display:none;background:#ffebee;border-radius:10px;padding:12px;margin-bottom:12px">
+            <p style="font-size:13px;color:#c62828;font-weight:700">⚠️ 先に「集計する」で解析を完了させてください</p>
+          </div>
+          <button class="btn btn-gr" style="background:#1b5e20" onclick="checkAndXlsx()">
+            📂 月間シフト希望表作成用.xlsx を選んで転記
+          </button>
+          <input type="file" id="xlsxInput" accept=".xlsx" style="display:none" onchange="writeToXlsx(this)">
+          <p style="font-size:11px;color:var(--sub);margin-top:8px;line-height:1.6">
+            💡 「月間シフト希望表作成用.xlsx」を選択してください。
+          </p>
+        </div>
+      </div>
+
+      <!-- シフト集計.xlsx への反映 -->
+      <div class="card">
+        <div class="card-h">
+          <span class="card-hn">📊</span>
+          <div><div class="card-hl">シフト集計Excelに反映</div><div class="card-hs">⭕️/❌/空白をシフト集計シートに書き込み</div></div>
+        </div>
+        <div class="card-b">
+          <div style="background:var(--sand);border-radius:10px;padding:13px;margin-bottom:12px">
+            <p style="font-size:13px;font-weight:700;color:var(--gr);margin-bottom:6px">📋 手順</p>
+            <p style="font-size:13px;color:var(--sub);line-height:1.8">
+              ① 先に「集計する」で全員分を読み込む<br>
+              ② 「シフト集計_完成版.xlsx」を選択<br>
+              ③ A列の氏名と照合して自動書き込み<br>
+              ④ 完成ファイルをダウンロード
+            </p>
+          </div>
+          <div style="background:#e8f5e9;border-radius:10px;padding:11px;margin-bottom:12px;font-size:12px;color:var(--sub);line-height:1.6">
+            ⭕️ = ○（出勤可）　❌ = ×（不可）　△ = △（要相談）　空白 = 未入力
+          </div>
+          <button class="btn btn-gr" style="background:#2e7d32" onclick="document.getElementById('shuukeiInput').click()">
+            📊 シフト集計.xlsx を選んで反映
+          </button>
+          <input type="file" id="shuukeiInput" accept=".xlsx" style="display:none" onchange="writeToShuukei(this)">
+          <div id="shuukeiStatus" style="margin-top:8px;font-size:12px;color:var(--sub)"></div>
+        </div>
+      </div>
+
+      <!-- AIシフト表への自動反映 -->
+      <div class="card">
+        <div class="card-h">
+          <span class="card-hn">🤖</span>
+          <div><div class="card-hl">AIシフト表に自動反映</div><div class="card-hs">ホーム対象表シートを読み取って表シートに割り当て</div></div>
+        </div>
+        <div class="card-b">
+          <div style="background:var(--sand);border-radius:10px;padding:13px;margin-bottom:12px">
+            <p style="font-size:13px;font-weight:700;color:var(--gr);margin-bottom:6px">📋 手順</p>
+            <p style="font-size:13px;color:var(--sub);line-height:1.8">
+              ① 先に「集計する」で全員分を読み込む<br>
+              ② 「AIシフト表作成ベース.xlsx」を1つ選ぶだけ！<br>
+              ③ ホーム対象表を自動読み取り → 表シートに割り当て<br>
+              ④ 完成ファイルをダウンロード → 印刷
+            </p>
+          </div>
+          <div id="aiShiftCheck" style="display:none;background:#ffebee;border-radius:10px;padding:12px;margin-bottom:12px">
+            <p style="font-size:13px;color:#c62828;font-weight:700">⚠️ 先に「集計する」で全員分を読み込んでください</p>
+          </div>
+          <button class="btn btn-gr" style="background:#1b5e20;font-size:16px" onclick="checkAndAIShift()">
+            🤖 AIシフト表作成ベース.xlsx を選んで自動反映
+          </button>
+          <input type="file" id="aiShiftInput" accept=".xlsx" style="display:none" onchange="writeToAIShift(this)">
+          <div id="aiShiftStatus" style="margin-top:8px;font-size:12px;color:var(--sub)"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <footer>© おりーぶ庵株式会社　管理者専用</footer>
+</main>
+
+
+
+<!-- コメントモーダル -->
+<div class="comment-modal" id="commentModal">
+  <div class="comment-box">
+    <div style="font-size:16px;font-weight:700;color:var(--gr);margin-bottom:6px" id="commentTitle">💬 コメントを追加</div>
+    <div style="font-size:12px;color:var(--sub);margin-bottom:12px" id="commentDateLabel"></div>
+    <!-- 日付未指定の場合は日付選択を表示 -->
+    <div id="commentDatePickerWrap" style="margin-bottom:12px;display:none">
+      <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">日付を選んでください</label>
+      <input type="date" id="commentDateInput" class="inp" style="font-size:14px;padding:10px"
+        onchange="onCommentDateChange(this.value)">
+    </div>
+    <textarea id="commentText" rows="4" style="width:100%;border:2px solid var(--bdr);border-radius:10px;padding:12px;font-size:14px;font-family:inherit;resize:none;outline:none;line-height:1.6;color:var(--text)"
+      placeholder="例：午前のみ可&#10;夕方以降は不可&#10;急遽変更あり など"
+      onfocus="this.style.borderColor='var(--gr2)'" onblur="this.style.borderColor='var(--bdr)'"></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-cl" style="flex:1;font-size:13px;padding:11px" onclick="deleteComment()">🗑 削除</button>
+      <button class="btn btn-ol" style="flex:1;font-size:13px;padding:11px" onclick="closeCommentModal()">キャンセル</button>
+      <button class="btn btn-gr" style="flex:1;font-size:13px;padding:11px" onclick="saveComment()">💾 保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 送信確認モーダル -->
+<div class="overlay" id="confirmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:20px;padding:24px 20px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:36px;margin-bottom:8px">📋</div>
+      <div style="font-size:19px;font-weight:700;color:var(--gr);margin-bottom:6px">送信内容の確認</div>
+      <div style="font-size:12px;color:var(--sub)">内容を確認してから送信してください</div>
+    </div>
+    <!-- 確認内容 -->
+    <div style="background:var(--sand);border-radius:12px;padding:14px;margin-bottom:16px;max-height:260px;overflow-y:auto">
+      <div style="font-size:13px;font-weight:700;color:var(--gr);margin-bottom:8px" id="confirmName"></div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:10px" id="confirmPeriod"></div>
+      <!-- カウンター -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="confirmCount"></div>
+      <!-- 記号一覧 -->
+      <div style="font-size:12px;line-height:1.9;font-family:monospace;white-space:pre-wrap" id="confirmList"></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-cl" style="flex:1;font-size:14px;padding:13px" onclick="closeConfirm()">
+        ✏️ 修正する
+      </button>
+      <button class="btn btn-gr" style="flex:1;font-size:14px;padding:13px" onclick="doSendConfirmed()">
+        📨 送信する
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PW="5103";
+// ★ GASのURLをここに設定（マニュアルのSTEP3で取得）
+const GAS_URL="https://script.google.com/macros/s/AKfycbzqUUSoTsuiRYo8bqnLDrKHuIlri7AS2wPuWveBJ28fnk__R6tioXrrZFP-8vc4gel1/exec";
+const DOW=["日","月","火","水","木","金","土"];
+const HOL={
+  "2025-01-01":1,"2025-01-13":1,"2025-02-11":1,"2025-02-23":1,"2025-02-24":1,
+  "2025-03-20":1,"2025-04-29":1,"2025-05-03":1,"2025-05-04":1,"2025-05-05":1,
+  "2025-05-06":1,"2025-07-21":1,"2025-08-11":1,"2025-09-15":1,"2025-09-23":1,
+  "2025-10-13":1,"2025-11-03":1,"2025-11-23":1,"2025-11-24":1,
+  "2026-01-01":1,"2026-01-12":1,"2026-02-11":1,"2026-02-23":1,"2026-03-20":1,
+  "2026-04-29":1,"2026-05-03":1,"2026-05-04":1,"2026-05-05":1,"2026-05-06":1,
+  "2026-07-20":1,"2026-08-11":1,"2026-09-21":1,"2026-09-23":1,"2026-10-12":1,
+  "2026-11-03":1,"2026-11-23":1
+};
+let state={}, commentState={}, rangeStart, rangeEnd;
+const fmt=d=>d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+const parseYMD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const daysBetween=(a,b)=>Math.round((b-a)/86400000);
+
+function defaultRange(){
+  const t=new Date(),y=t.getFullYear(),m=t.getMonth();
+  const sM=t.getDate()>=16?m+1:m;
+  return[new Date(y,sM,16),new Date(y,sM+1,15)];
+}
+
+function switchMode(mode){
+  ["input","admin"].forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("hidden",v!==mode);
+    document.getElementById("tab-"+v).classList.toggle("on",v===mode);
+  });
+}
+
+function init(){
+  const[s,e]=defaultRange();
+  document.getElementById("dateStart").value=fmt(s);
+  document.getElementById("dateEnd").value=fmt(e);
+  document.getElementById("aDateStart").value=fmt(s);
+  document.getElementById("aDateEnd").value=fmt(e);
+  rangeStart=s;rangeEnd=e;
+  buildCal();refreshPreview();
+  // ※ 期間の反映はapplyAdminPeriod()ボタンで行う
+  document.getElementById("empName").addEventListener("input",e=>{
+    refreshPreview();if(e.target.value)markStep(1);
+  });
+}
+
+function buildCal(){
+  const g=document.getElementById("calGrid");g.innerHTML="";
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  document.getElementById("calRange").textContent=
+    `${rangeStart.getMonth()+1}月${rangeStart.getDate()}日 〜 ${rangeEnd.getMonth()+1}月${rangeEnd.getDate()}日`;
+  document.getElementById("calCount").textContent=`全${total}日間`;
+  DOW.forEach((d,i)=>{
+    const el=document.createElement("div");
+    el.className="dow"+(i===0?" sun":i===6?" sat":"");
+    el.textContent=d;g.appendChild(el);
+  });
+  for(let i=0;i<rangeStart.getDay();i++){
+    const c=document.createElement("div");c.className="day out";g.appendChild(c);
+  }
+  for(let i=0;i<total;i++){
+    const d=addDays(rangeStart,i),k=fmt(d);
+    const c=document.createElement("div");
+    const cls=["day"];
+    if(d.getDay()===0)cls.push("sun");
+    if(d.getDay()===6)cls.push("sat");
+    if(HOL[k])cls.push("hol");
+    c.className=cls.join(" ");c.dataset.k=k;
+    c.innerHTML=`<span class="dn">${d.getDate()}</span><span class="ds"></span>`;
+    c.addEventListener("click",()=>cycleCell(k));
+    let _pt;
+    c.addEventListener("pointerdown",()=>{_pt=setTimeout(()=>openCommentModal(k),600);});
+    c.addEventListener("pointerup",  ()=>clearTimeout(_pt));
+    c.addEventListener("pointerleave",()=>clearTimeout(_pt));
+    g.appendChild(c);applyState(k);
+  }
+  updateCount();
+}
+
+const CYCLE=["","○","△","×"];
+function cycleCell(k){
+  const cur=state[k]||"",next=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+  if(next)state[k]=next;else delete state[k];
+  applyState(k);updateCount();refreshPreview();markStep(2);
+}
+function applyState(k){
+  const el=document.querySelector(`.day[data-k="${k}"]`);if(!el)return;
+  el.classList.remove("vm","vs","vb","has-comment");
+  const s=state[k]||"";
+  el.querySelector(".ds").textContent=s;
+  if(s==="○")el.classList.add("vm");
+  else if(s==="△")el.classList.add("vs");
+  else if(s==="×")el.classList.add("vb");
+  if(commentState[k])el.classList.add("has-comment");
+}
+function updateCount(){
+  let m=0,s=0,b=0,u=0;
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  for(let i=0;i<total;i++){
+    const v=state[fmt(addDays(rangeStart,i))]||"";
+    if(v==="○")m++;else if(v==="△")s++;else if(v==="×")b++;else u++;
+  }
+  document.getElementById("cnt-m").textContent=m;
+  document.getElementById("cnt-s").textContent=s;
+  document.getElementById("cnt-b").textContent=b;
+  document.getElementById("cnt-u").textContent=u;
+}
+function allMaru(){
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  for(let i=0;i<total;i++){const k=fmt(addDays(rangeStart,i));state[k]="○";applyState(k);}
+  updateCount();refreshPreview();toast("全日を ○ にしました","ok");markStep(2);
+}
+function clearAll(){
+  if(!confirm("入力をすべて消去しますか？"))return;
+  state={};
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  for(let i=0;i<total;i++)applyState(fmt(addDays(rangeStart,i)));
+  updateCount();refreshPreview();toast("クリアしました","ok");
+}
+
+function buildText(){
+  const name=(document.getElementById("empName").value||"").trim();
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  const lines=[
+    `【シフト希望】${name||"（名前未入力）"}`,
+    `期間：${rangeStart.getMonth()+1}/${rangeStart.getDate()}〜${rangeEnd.getMonth()+1}/${rangeEnd.getDate()}`,
+    "――――――――――――――――"
+  ];
+  for(let i=0;i<total;i++){
+    const d=addDays(rangeStart,i),k=fmt(d);
+    const sym=state[k]||"―";
+    const cmt=commentState[k]?` ／ 💬${commentState[k]}`:"";
+    lines.push(`${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）${sym}${cmt}`);
+  }
+  return lines.join("\n");
+}
+function refreshPreview(){
+  document.getElementById("preview").textContent=buildText();
+}
+
+function markStep(n){
+  for(let i=1;i<=3;i++)document.getElementById("s"+i).classList.toggle("on",i<=n);
+}
+
+async function doCopy(){
+  if(!(document.getElementById("empName").value||"").trim()){toast("お名前を入力してください","err");return}
+  const txt=buildText();
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);}
+  toast("コピーしました！","ok");markStep(3);
+}
+
+function doSend(){
+  const name=(document.getElementById("empName").value||"").trim();
+  if(!name){
+    toast("①のお名前を入力してください","err");
+    document.getElementById("empName").focus();
+    return;
+  }
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  let m=0,s=0,b=0,u=0;
+  const details=[];
+  for(let i=0;i<total;i++){
+    const d=addDays(rangeStart,i),k=fmt(d),v=state[k]||"";
+    if(v==="○")m++;else if(v==="△")s++;else if(v==="×")b++;else u++;
+    if(v) details.push(`${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）${v}`);
+  }
+
+  // 確認モーダルを表示
+  document.getElementById("confirmName").textContent=`👤 ${name}`;
+  document.getElementById("confirmPeriod").textContent=
+    `📅 ${rangeStart.getMonth()+1}/${rangeStart.getDate()} 〜 ${rangeEnd.getMonth()+1}/${rangeEnd.getDate()}`;
+  document.getElementById("confirmCount").innerHTML=
+    `<span style="background:#c8e6c9;color:#1b5e20;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700">○ ${m}日</span>`+
+    `<span style="background:#ffe0b2;color:#e65100;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700">△ ${s}日</span>`+
+    `<span style="background:#ffcdd2;color:#c62828;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700">× ${b}日</span>`+
+    `<span style="background:#f5f5f5;color:#666;padding:4px 10px;border-radius:100px;font-size:12px">未入力 ${u}日</span>`;
+  document.getElementById("confirmList").textContent=
+    details.length>0 ? details.join("\n") : "（入力なし）";
+  const modal=document.getElementById("confirmModal");
+  modal.style.display="flex";
+}
+
+function closeConfirm(){
+  document.getElementById("confirmModal").style.display="none";
+}
+
+async function doSendConfirmed(){
+  closeConfirm();
+  const name=(document.getElementById("empName").value||"").trim();
+  const txt=buildText();
+  const period=`${rangeStart.getMonth()+1}/${rangeStart.getDate()}〜${rangeEnd.getMonth()+1}/${rangeEnd.getDate()}`;
+  const btn=document.getElementById("sendBtn");
+  if(btn){btn.disabled=true;btn.style.opacity="0.6";btn.textContent="送信中...";}
+
+  if(GAS_URL && GAS_URL!=="YOUR_GAS_URL"){
+    try{
+      await fetch(GAS_URL,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,period,text:txt})
+      });
+      showSentDone(btn);
+    }catch(e){
+      toast("送信エラーが発生しました","err");
+      if(btn){btn.disabled=false;btn.style.opacity="1";btn.textContent="📨　送　信";}
+    }
+  }else{
+    showSentDone(btn);
+  }
+}
+
+function showSentDone(btn){
+  const done=document.getElementById("sentDone");
+  if(done)done.style.display="block";
+  if(btn)btn.style.display="none";
+  markStep(3);
+  toast("✅ 送信しました！","ok");
+}
+
+function fallbackLine(txt,btn){
+  window.open("https://line.me/R/msg/text/?"+encodeURIComponent(txt),"_blank");
+  setTimeout(()=>{showSentDone(btn);},500);
+}
+function downloadCSV(){
+  const name=(document.getElementById("empName").value||"noname").trim();
+  const total=daysBetween(rangeStart,rangeEnd)+1;
+  const rows=[["日付","曜日","記号"]];
+  for(let i=0;i<total;i++){const d=addDays(rangeStart,i),k=fmt(d);rows.push([k,DOW[d.getDay()],state[k]||""]);}
+  const csv="\uFEFF"+rows.map(r=>r.join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=`シフト希望_${name}_${fmt(rangeStart)}.csv`;a.click();URL.revokeObjectURL(url);
+}
+
+let toastT;
+function toast(msg,type="ok"){
+  const el=document.getElementById("toast");
+  el.textContent=msg;el.className="toast show "+(type==="err"?"err":"ok");
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2800);
+}
+
+function pwCheck(){
+  if(document.getElementById("pwInput").value.trim()===ADMIN_PW){
+    document.getElementById("pwCard").classList.add("hidden");
+    document.getElementById("adminBody").classList.remove("hidden");
+    document.getElementById("pwErr").style.display="none";
+    showAdminSection(null); // メニュー画面を表示
+  }else{
+    document.getElementById("pwErr").style.display="block";
+  }
+}
+
+function showAdminSection(id){
+  // 全セクションを隠す
+  ["aggSection","xlsxSection"].forEach(s=>{
+    document.getElementById(s).classList.add("hidden");
+  });
+  const backBtn = document.getElementById("backBtn");
+  if(id){
+    // 指定セクションを表示
+    document.getElementById(id).classList.remove("hidden");
+    document.getElementById("adminMenu").classList.add("hidden");
+    backBtn.classList.remove("hidden");
+  } else {
+    // メニュー画面に戻る
+    document.getElementById("adminMenu").classList.remove("hidden");
+    backBtn.classList.add("hidden");
+  }
+}
+
+function checkAndXlsx(){
+  if(!window._agg){
+    document.getElementById("xlsxAggCheck").style.display="block";
+    return;
+  }
+  document.getElementById("xlsxAggCheck").style.display="none";
+  document.getElementById("xlsxInput").click();
+}
+
+async function resetPersonData(){
+  const name=document.getElementById("resetNameSel").value;
+  if(!name){toast("スタッフを選んでください","err");return;}
+  if(!confirm(`「${name}」のシフト希望データをスプレッドシートから削除しますか？`))return;
+  if(!GAS_URL||GAS_URL==="YOUR_GAS_URL"){
+    toast("GASが設定されていません","err");return;
+  }
+  const status=document.getElementById("resetStatus");
+  status.textContent="削除中…";status.style.color="var(--sub)";
+  try{
+    await fetch(GAS_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"delete",name})
+    });
+    status.textContent=`✅ ${name}のデータを削除しました。「全員分を読み込む」で再集計してください。`;
+    status.style.color="var(--gr)";
+    toast(`${name}を削除しました`,"ok");
+  }catch(e){
+    status.textContent="エラー: "+e.message;
+    status.style.color="#c62828";
+  }
+}
+
+/* ===== コメント機能 ===== */
+let _commentKey=null;
+
+function openCommentModal(key){
+  _commentKey=key;
+  const picker=document.getElementById("commentDatePickerWrap");
+  const label=document.getElementById("commentDateLabel");
+  if(key){
+    const parts=key.split("-");
+    const mo=parseInt(parts[1]),da=parseInt(parts[2]);
+    const dow=DOW[new Date(parseInt(parts[0]),mo-1,da).getDay()];
+    document.getElementById("commentTitle").textContent=`💬 ${mo}/${da}（${dow}）のコメント`;
+    label.textContent="";
+    picker.style.display="none";
+  }else{
+    document.getElementById("commentTitle").textContent="💬 コメントを追加";
+    label.textContent="日付を選んでコメントを入力してください";
+    document.getElementById("commentDateInput").value="";
+    picker.style.display="block";
+  }
+  document.getElementById("commentText").value=key?(commentState[key]||""):"";
+  document.getElementById("commentModal").classList.add("show");
+}
+
+function onCommentDateChange(val){
+  if(!val)return;
+  _commentKey=val;
+  const parts=val.split("-");
+  const mo=parseInt(parts[1]),da=parseInt(parts[2]);
+  const dow=DOW[new Date(parseInt(parts[0]),mo-1,da).getDay()];
+  document.getElementById("commentTitle").textContent=`💬 ${mo}/${da}（${dow}）のコメント`;
+  document.getElementById("commentText").value=commentState[_commentKey]||"";
+}
+
+function saveComment(){
+  if(!_commentKey){toast("日付を選んでください","err");return;}
+  const text=document.getElementById("commentText").value.trim();
+  if(text) commentState[_commentKey]=text;
+  else delete commentState[_commentKey];
+  applyState(_commentKey);
+  refreshPreview();
+  updateCommentList();
+  closeCommentModal();
+  toast(text?"コメントを保存しました":"コメントを削除しました","ok");
+}
+
+function deleteComment(){
+  if(_commentKey) delete commentState[_commentKey];
+  if(_commentKey) applyState(_commentKey);
+  refreshPreview();
+  updateCommentList();
+  closeCommentModal();
+  toast("コメントを削除しました","ok");
+}
+
+function closeCommentModal(){
+  document.getElementById("commentModal").classList.remove("show");
+  _commentKey=null;
+}
+
+function updateCommentList(){
+  const el=document.getElementById("commentList");
+  if(!el)return;
+  const entries=Object.entries(commentState);
+  if(entries.length===0){el.textContent="";return;}
+  el.innerHTML="<b style='color:var(--gr)'>💬 コメント一覧：</b><br>"+
+    entries.map(([k,v])=>{
+      const parts=k.split("-");
+      const mo=parseInt(parts[1]),da=parseInt(parts[2]);
+      return `${mo}/${da}：${v}`;
+    }).join("<br>");
+}
+
+function applyAdminPeriod(){
+  const as=parseYMD(document.getElementById("aDateStart").value);
+  const ae=parseYMD(document.getElementById("aDateEnd").value);
+  if(!as||!ae){toast("期間を入力してください","err");return;}
+  if(ae<as){toast("終了日は開始日以降にしてください","err");return;}
+  rangeStart=as; rangeEnd=ae;
+  document.getElementById("dateStart").value=fmt(as);
+  document.getElementById("dateEnd").value=fmt(ae);
+  state={}; commentState={};
+  buildCal(); refreshPreview();
+  const msg=document.getElementById("periodApplyMsg");
+  if(msg){msg.style.display="block";setTimeout(()=>msg.style.display="none",3000);}
+  toast(`${as.getMonth()+1}/${as.getDate()}〜${ae.getMonth()+1}/${ae.getDate()}に期間を更新しました`,"ok");
+}
+
+async function loadFromGAS(){
+  if(!GAS_URL || GAS_URL==="YOUR_GAS_URL"){
+    toast("GASのURLが設定されていません","err");
+    return;
+  }
+  toast("読み込み中…","ok");
+  try{
+    // GASはCORSの制限があるため、scriptタグ経由でJSONPとして取得
+    const data = await fetchGASData();
+    if(!data || data.length===0){
+      toast("データがありません。従業員に送信してもらってください","err");
+      return;
+    }
+    const allText = data.map(d=>d.text).join("\n\n");
+    document.getElementById("pasteArea").value=allText;
+    toast(`${data.length}名分のデータを読み込みました`,"ok");
+    parseAll();
+  }catch(e){
+    toast("読み込みエラー："+e.message,"err");
+  }
+}
+
+function fetchGASData(){
+  return new Promise((resolve, reject)=>{
+    const cbName = "_gasCallback_"+Date.now();
+    const script  = document.createElement("script");
+    const timeout = setTimeout(()=>{
+      delete window[cbName];
+      document.body.removeChild(script);
+      reject(new Error("タイムアウト"));
+    }, 10000);
+
+    window[cbName] = function(json){
+      clearTimeout(timeout);
+      delete window[cbName];
+      document.body.removeChild(script);
+      resolve(json.data||[]);
+    };
+
+    script.src = GAS_URL + "?callback=" + cbName;
+    script.onerror = ()=>{
+      clearTimeout(timeout);
+      delete window[cbName];
+      reject(new Error("接続エラー"));
+    };
+    document.body.appendChild(script);
+  });
+}
+
+function loadSample(){
+  const s=parseYMD(document.getElementById("aDateStart").value);
+  const m=s.getMonth()+1,d=s.getDate();
+  document.getElementById("pasteArea").value=
+`【シフト希望】岩久保
+期間：${m}/${d}〜${m+1}/${d-1}
+――――――――――――――――
+${m}/${d}（土）○
+${m}/${d+1}（日）×
+${m}/${d+2}（月）○
+${m}/${d+3}（火）△
+
+（お名前）田中　太郎
+${m}/${d}⭕ ${m}/${d+1}❌ ${m}/${d+2}⭕ ${m}/${d+3}△
+
+📝 お名前をご記入ください　佐藤　花子
+${m}/${d}（土）〇 ${m}/${d+1}（日）✕ ${m}/${d+2}（月）○`;
+  toast("サンプルを読み込みました","ok");
+}
+
+function normSym(s){
+  if(!s)return"";
+  if(/[○◯⭕✅◎〇]/.test(s))return"○";
+  if(/[×✕✖❌☓✗]/.test(s))return"×";
+  if(/[△▲]/.test(s))return"△";
+  return"";
+}
+function extractName(block){
+  // パターン1: 【シフト希望】フルネーム（行末まで全部取得）
+  let m=block.match(/【[^】]*】\s*([^\n\r]{1,30})/);
+  if(m){const n=m[1].trim();if(n&&!/^[\d\/]/.test(n))return n;}
+  // パターン2: お名前）フルネーム
+  m=block.match(/[）\)]\s*([^\n\r（()]{1,30})/);
+  if(m&&m[1].trim().length>0)return m[1].trim();
+  // パターン3: ください　フルネーム
+  m=block.match(/(?:お名前[^\n]*?ください|お名前)[　\s]+([^\n\r]+)/);
+  if(m)return m[1].trim();
+  // パターン4: 最初の行
+  const first=block.split(/\n/).map(x=>x.trim()).filter(Boolean)[0]||"";
+  if(first&&!/\d+\/\d+/.test(first)&&first.length<=30)
+    return first.replace(/[）\)（\(🍀🌼🌸🕊️🌿📝【】]/g,"").trim();
+  return"（不明）";
+}
+function extractMarks(block,y){
+  const res={};
+  // 記号と💬コメントを同時に抽出
+  const re=/(\d{1,2})\/(\d{1,2})\s*(?:[（(][^）)]*[）)])?\s*([○◯⭕✅◎〇×✕✖❌☓✗△▲])([^\n\r]*)/g;
+  let m;
+  while((m=re.exec(block))!==null){
+    const sym=normSym(m[3]);if(!sym)continue;
+    const key=`${y}-${("0"+parseInt(m[1])).slice(-2)}-${("0"+parseInt(m[2])).slice(-2)}`;
+    res[key]=sym;
+    // 💬コメントを抽出
+    const rest=m[4]||"";
+    const cmtMatch=rest.match(/💬(.+)/);
+    if(cmtMatch) res[key+"__comment"]=cmtMatch[1].trim();
+  }
+  return res;
+}
+
+function parseAll(){
+  const el2=document.getElementById("pasteArea");const raw=el2?el2.value:"";
+  if(!raw.trim()){toast("テキストが空です","err");return}
+  const s=parseYMD(document.getElementById("aDateStart").value);
+  const e=parseYMD(document.getElementById("aDateEnd").value);
+  if(e<s){toast("期間が不正です","err");return}
+  const blocks=raw.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
+  const byName={};
+  blocks.forEach(b=>{
+    const name=extractName(b);
+    const marks=extractMarks(b,s.getFullYear());
+    const nonComment=Object.fromEntries(Object.entries(marks).filter(([k])=>!k.endsWith('__comment')));
+    if(Object.keys(nonComment).length>0){
+      if(!byName[name])byName[name]={};
+      Object.assign(byName[name],marks);
+    }
+  });
+  if(!Object.keys(byName).length){toast("有効なデータが見つかりません","err");return}
+  renderAgg(byName,s,e);
+  updateCopyNameSel(byName);
+  toast(`${Object.keys(byName).length}名分を集計しました`,"ok");
+}
+
+function updateCopyNameSel(byName){
+  const sel=document.getElementById("copyNameSel");
+  if(!sel)return;
+  sel.innerHTML='<option value="">▼ スタッフを選んでください</option>';
+  Object.keys(byName).sort().forEach(nm=>{
+    const opt=document.createElement("option");
+    opt.value=nm; opt.textContent=nm;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener("change",previewPersonText);
+
+  // リセット用プルダウンも更新
+  const resetSel=document.getElementById("resetNameSel");
+  if(!resetSel)return;
+  resetSel.innerHTML='<option value="">▼ リセットするスタッフを選ぶ</option>';
+  Object.keys(byName).sort().forEach(nm=>{
+    const opt=document.createElement("option");
+    opt.value=nm; opt.textContent=nm;
+    resetSel.appendChild(opt);
+  });
+}
+
+function previewPersonText(){
+  const agg=window._agg; if(!agg)return;
+  const nm=document.getElementById("copyNameSel").value;
+  const prev=document.getElementById("personPreview");
+  if(!nm){prev.style.display="none";return;}
+  const lines=[`【シフト希望】${nm}`,`期間：${agg.dates[0].getMonth()+1}/${agg.dates[0].getDate()}〜${agg.dates[agg.dates.length-1].getMonth()+1}/${agg.dates[agg.dates.length-1].getDate()}`,"――――――――――――――――"];
+  agg.dates.forEach(d=>{
+    const v=agg.byName[nm][fmt(d)]||"―";
+    lines.push(`${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）${v}`);
+  });
+  prev.textContent=lines.join("\n");
+  prev.style.display="block";
+}
+
+async function copyPersonText(){
+  const nm=document.getElementById("copyNameSel").value;
+  if(!nm){toast("スタッフを選んでください","err");return;}
+  const prev=document.getElementById("personPreview");
+  const txt=prev.textContent;
+  if(!txt){toast("先にスタッフを選んでください","err");return;}
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);}
+  toast(`${nm}のテキストをコピーしました`,"ok");
+}
+
+function renderAgg(byName,s,e){
+  const total=daysBetween(s,e)+1;
+  const dates=[];for(let i=0;i<total;i++)dates.push(addDays(s,i));
+  const tbl=document.getElementById("aggTable");tbl.innerHTML="";
+  const thead=document.createElement("thead");
+  const trh=document.createElement("tr");
+  const th0=document.createElement("th");th0.textContent="氏名";trh.appendChild(th0);
+  dates.forEach(d=>{
+    const th=document.createElement("th");
+    th.innerHTML=`${d.getMonth()+1}/${d.getDate()}<br><span style="font-weight:400;opacity:.7">${DOW[d.getDay()]}</span>`;
+    if(d.getDay()===0)th.className="sun";if(d.getDay()===6)th.className="sat";
+    trh.appendChild(th);
+  });
+  thead.appendChild(trh);tbl.appendChild(thead);
+  const tbody=document.createElement("tbody");
+  const names=Object.keys(byName);
+  names.forEach(nm=>{
+    const tr=document.createElement("tr");
+    const td0=document.createElement("td");td0.textContent=nm;tr.appendChild(td0);
+    dates.forEach(d=>{
+      const k=fmt(d),v=byName[nm][k]||"";
+      const cmt=byName[nm][k+"__comment"]||"";
+      const td=document.createElement("td");
+      td.style.position="relative";
+      td.textContent=v;
+      if(v==="○")td.className="m";else if(v==="△")td.className="s";else if(v==="×")td.className="b";
+      if(cmt){
+        td.title=cmt; // ホバーでコメント表示
+        const badge=document.createElement("span");
+        badge.textContent="💬";
+        badge.style.cssText="position:absolute;top:0;right:0;font-size:8px;line-height:1";
+        td.appendChild(badge);
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  ["○","△","×"].forEach(sym=>{
+    const tr=document.createElement("tr");tr.className="sum";
+    const td0=document.createElement("td");td0.textContent=`${sym} 人数`;tr.appendChild(td0);
+    dates.forEach(d=>{
+      let c=0;const k=fmt(d);names.forEach(nm=>{if(byName[nm][k]===sym)c++;});
+      const td=document.createElement("td");td.textContent=c||"";tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  tbl.appendChild(tbody);
+  document.getElementById("aggCard").classList.remove("hidden");
+  document.getElementById("aggMeta").textContent=
+    `${s.getMonth()+1}/${s.getDate()}〜${e.getMonth()+1}/${e.getDate()} ／ ${names.length}名`;
+  window._agg={byName,dates};
+}
+
+function exportCsv(){
+  const a=window._agg; if(!a) return;
+  const names=Object.keys(a.byName);
+  const rows=[];
+
+  // ===== タイトル行 =====
+  const dFirst=a.dates[0], dLast=a.dates[a.dates.length-1];
+  rows.push([`おりーぶ庵 シフト希望一覧　${dFirst.getMonth()+1}/${dFirst.getDate()}〜${dLast.getMonth()+1}/${dLast.getDate()}`]);
+  rows.push([]); // 空行
+
+  // ===== ヘッダー行：氏名 + 日付(M/D(曜)) + コメント + 集計 =====
+  const hdr=["氏名"];
+  a.dates.forEach(d=>hdr.push(`${d.getMonth()+1}/${d.getDate()}(${DOW[d.getDay()]})`));
+  hdr.push("備考・コメント","○数","×数","△数","未入力");
+  rows.push(hdr);
+
+  // ===== スタッフ行 =====
+  names.forEach(nm=>{
+    const row=[nm];
+    let m=0,b=0,s2=0,u=0;
+    const comments=[];
+    a.dates.forEach(d=>{
+      const k=fmt(d);
+      const v=a.byName[nm][k]||"";
+      row.push(v);
+      if(v==="○")m++; else if(v==="×")b++; else if(v==="△")s2++; else u++;
+      // コメントを収集
+      const cmt=a.byName[nm][k+"__comment"];
+      if(cmt){
+        const mo=d.getMonth()+1,da=d.getDate();
+        comments.push(`${mo}/${da}：${cmt}`);
+      }
+    });
+    row.push(comments.join(" ／ "),m,b,s2,u);
+    rows.push(row);
+  });
+
+  // ===== 空行 =====
+  rows.push([]);
+
+  // ===== 日別集計行 =====
+  ["○","×","△"].forEach(sym=>{
+    const row=[`${sym} 人数`];
+    a.dates.forEach(d=>{
+      let c=0;
+      names.forEach(nm=>{ if(a.byName[nm][fmt(d)]===sym) c++; });
+      row.push(c||"");
+    });
+    rows.push(row);
+  });
+
+  // ===== CSV出力 =====
+  const csv="﻿"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a2=document.createElement("a");
+  a2.href=url;
+  a2.download=`シフト希望集計_${fmt(dFirst)}.csv`;
+  a2.click();
+  URL.revokeObjectURL(url);
+  toast("CSVをダウンロードしました","ok");
+}
+async function copyTsv(){
+  const a=window._agg;if(!a)return;
+  const rows=[["氏名",...a.dates.map(d=>`${d.getMonth()+1}/${d.getDate()}(${DOW[d.getDay()]})`)]];
+  Object.keys(a.byName).forEach(nm=>rows.push([nm,...a.dates.map(d=>a.byName[nm][fmt(d)]||"")]));
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));toast("TSVをコピーしました","ok");}
+  catch(e){toast("コピー失敗。CSVをご利用ください","err");}
+}
+
+
+/* ===== Sheet1 XLSX転記 ===== */
+const SHEET1_STAFF = {"畠": 2, "竹政": 3, "黒田": 4, "向原": 5, "吉山": 6, "棟長": 7, "川浪": 8, "吉永": 9, "小林": 10, "金野": 11, "和田": 12, "神田": 13, "長井": 14, "堀口": 15, "広田": 16, "丸川": 17, "福田": 18, "山本": 19, "西尾": 20, "李": 21, "今井": 22, "蛭子": 23, "坂梨": 24, "廣田": 25, "スカイラ": 26, "野田": 27, "橋詰": 28, "中川": 29, "加藤": 30, "伊波": 31, "竹原": 32, "富山": 33, "鳥居": 34, "平良": 35, "中島": 36, "上念": 37, "吉岡": 38, "浅野": 40, "池本": 42, "高崎": 44};
+
+function dayToColIdx(day){
+  // 月間シフト希望表：C列(index2)=16日, ..., R(17)=31日, S(18)=1日, ..., AG(32)=15日
+  return day >= 16 ? day - 14 : day + 17;
+}
+
+async function writeToXlsx(input){
+  const agg = window._agg;
+  if(!agg){ toast("先に集計を実行してください","err"); return; }
+  const file = input.files[0];
+  if(!file) return;
+  input.value = "";
+  toast("読み込み中…","ok");
+
+  try{
+    const buf = await file.arrayBuffer();
+    const wb  = XLSX.read(buf, {type:"array"});
+
+    // Sheet1 を取得（なければ最初のシート）
+    const wsName = wb.SheetNames.find(n => n === "Sheet1") || wb.SheetNames[0];
+    const ws = wb.Sheets[wsName];
+
+    let written = 0;
+    const skipped = [];
+
+    Object.keys(agg.byName).forEach(name => {
+      // フルネームから姓を抽出して照合
+      // 「中野　聖子」→「中野」、「中野聖子」→先頭2文字
+      const nameParts = name.replace(/\s/g,"　").split("　");
+      const lastName  = nameParts[0] || name.substring(0,2);
+      let rowIdx = null;
+
+      for(const [key, idx] of Object.entries(SHEET1_STAFF)){
+        if(lastName === key ||
+           lastName.startsWith(key) ||
+           key.startsWith(lastName)){
+          rowIdx = idx;
+          break;
+        }
+      }
+
+      if(rowIdx === null){ skipped.push(name); return; }
+
+      const xlsxR = rowIdx - 1; // Excel行番号→XLSX 0始まりindex
+
+      agg.dates.forEach(d => {
+        const sym = agg.byName[name][fmt(d)] || "";
+        if(!sym) return;
+
+        const colIdx = dayToColIdx(d.getDate());
+        const addr   = XLSX.utils.encode_cell({r: xlsxR, c: colIdx});
+
+        if(!ws[addr]) ws[addr] = {t:"s", v:""};
+        ws[addr].t = "s";
+        ws[addr].v = sym;
+        ws[addr].w = sym;
+        written++;
+      });
+    });
+
+    // ダウンロード
+    const outBuf = XLSX.write(wb, {type:"array", bookType:"xlsx"});
+    const blob   = new Blob([outBuf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url    = URL.createObjectURL(blob);
+    const a      = document.createElement("a");
+    a.href       = url;
+    a.download   = `シフト希望転記済_${fmt(agg.dates[0])}.xlsx`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    let msg = `✅ ${written}セル転記完了！`;
+    if(skipped.length > 0) msg += ` ⚠️ 未照合: ${skipped.join("、")}`;
+    toast(msg, "ok");
+
+  } catch(e) {
+    console.error(e);
+    toast("エラー: " + e.message, "err");
+  }
+}
+
+
+/* ===== AIシフト表自動反映（ホーム対象表をファイルから読み取り版）===== */
+const AI_HOMES_ORDER = ["西九条","九条","酉島","新郡山","春日出","出来島"];
+const AI_WEEK_BLOCKS = [
+  {dateRow:3,  homeStart:4},
+  {dateRow:11, homeStart:12},
+  {dateRow:19, homeStart:20},
+  {dateRow:27, homeStart:28},
+  {dateRow:35, homeStart:36},
+];
+
+function checkAndAIShift(){
+  if(!window._agg){
+    document.getElementById("aiShiftCheck").style.display="block";
+    return;
+  }
+  document.getElementById("aiShiftCheck").style.display="none";
+  document.getElementById("aiShiftInput").click();
+}
+
+function aiGetLast(name){
+  return (name||"").trim().split(/[\s　]/)[0];
+}
+
+function aiMatchName(csvName, homeNames){
+  const csvLast = aiGetLast(csvName);
+  const csvClean = csvName.replace(/[\s　]/g,"");
+  for(const hName of homeNames){
+    const hLast = aiGetLast(hName);
+    const hClean = hName.replace(/[\s　]/g,"");
+    if(csvClean===hClean || csvLast===hLast) return hName;
+  }
+  return null;
+}
+
+/* ===== シフト集計.xlsx への反映 ===== */
+async function writeToShuukei(input){
+  const agg = window._agg;
+  if(!agg){ toast("先に集計を実行してください","err"); return; }
+  const file = input.files[0]; if(!file) return; input.value="";
+
+  const status = document.getElementById("shuukeiStatus");
+  status.textContent = "読み込み中…";
+  status.style.color = "var(--sub)";
+
+  try{
+    const buf = await file.arrayBuffer();
+    const wb  = XLSX.read(buf, {type:"array", cellDates:false});
+
+    // 「シフト集計」シートを探す
+    const wsName = wb.SheetNames.find(n=>n==="シフト集計") || wb.SheetNames[0];
+    const ws = wb.Sheets[wsName];
+    const data = XLSX.utils.sheet_to_json(ws, {header:1, defval:null});
+
+    if(data.length < 2){ throw new Error("シフト集計シートにデータがありません"); }
+
+    // ヘッダー行（行1）から日付列マップを作成
+    // 例: "6/16(火)" → col_index
+    const hdrRow = data[0];
+    const dateColMap = {}; // "M/D" → col_index
+    hdrRow.forEach((cell, ci)=>{
+      if(!cell) return;
+      const m = String(cell).match(/^(\d+)\/(\d+)/);
+      if(m) dateColMap[`${m[1]}/${m[2]}`] = ci;
+    });
+
+    // A列の氏名マップ: 姓 → row_index
+    const nameRowMap = {}; // 姓 → row_index
+    data.forEach((row, ri)=>{
+      if(ri === 0) return; // ヘッダースキップ
+      const name = row[0];
+      if(!name || String(name).includes('人数')) return;
+      const last = String(name).trim().replace(/[\s　]/g,'').substring(0,4);
+      nameRowMap[last] = ri;
+      // フルネームでも登録
+      nameRowMap[String(name).trim()] = ri;
+    });
+
+    // 記号変換
+    const toMark = (v) => {
+      if(v === "○") return "⭕️";
+      if(v === "×") return "❌";
+      if(v === "△") return "△";
+      return null;
+    };
+
+    // フルネーム完全一致で照合（スペース・全角スペースを除去して比較）
+    const findRow = (csvName) => {
+      const clean = csvName.trim().replace(/[\s\u3000]/g,'');
+      for(const [key, ri] of Object.entries(nameRowMap)){
+        const kclean = key.trim().replace(/[\s\u3000]/g,'');
+        if(clean === kclean) return ri;
+      }
+      return null;
+    };
+
+    let written = 0;
+    const skipped = [];
+
+    // 集計データをExcelに書き込む
+    Object.keys(agg.byName).forEach(csvName => {
+      const rowIdx = findRow(csvName);
+      if(rowIdx === null){ skipped.push(csvName); return; }
+
+      agg.dates.forEach(d => {
+        const md = `${d.getMonth()+1}/${d.getDate()}`;
+        const colIdx = dateColMap[md];
+        if(colIdx === undefined) return;
+
+        const sym = agg.byName[csvName][fmt(d)] || "";
+        const mark = toMark(sym);
+
+        const addr = XLSX.utils.encode_cell({r: rowIdx, c: colIdx});
+        if(!ws[addr]) ws[addr] = {t:"s", v:""};
+
+        if(mark){
+          ws[addr].t = "s";
+          ws[addr].v = mark;
+          ws[addr].w = mark;
+          written++;
+        } else {
+          // 空白の場合はクリア
+          ws[addr].t = "s";
+          ws[addr].v = "";
+          ws[addr].w = "";
+        }
+      });
+    });
+
+    // ダウンロード
+    const outBuf = XLSX.write(wb, {type:"array", bookType:"xlsx"});
+    const blob   = new Blob([outBuf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url    = URL.createObjectURL(blob);
+    const a      = document.createElement("a");
+    a.href = url;
+    const d0 = agg.dates[0];
+    a.download = `シフト集計_${d0.getMonth()+1}月${d0.getDate()}日〜.xlsx`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    let msg = `✅ ${written}件書き込み完了！`;
+    if(skipped.length > 0) msg += ` ⚠️ 未照合: ${skipped.join("、")}`;
+    status.textContent = msg;
+    status.style.color = "var(--gr)";
+    toast(`${written}件をシフト集計に書き込みました`,"ok");
+
+  }catch(e){
+    status.textContent = "エラー: " + e.message;
+    status.style.color = "#c62828";
+    toast("エラー: " + e.message, "err");
+  }
+}
+
+async function writeToAIShift(input){
+  const agg = window._agg;
+  if(!agg){ toast("先に集計を実行してください","err"); return; }
+  const file = input.files[0]; if(!file) return; input.value="";
+
+  const status = document.getElementById("aiShiftStatus");
+  status.textContent = "ファイルを読み込み中…";
+  status.style.color = "var(--sub)";
+
+  try{
+    const buf = await file.arrayBuffer();
+    const wb  = XLSX.read(buf, {type:"array", cellDates:false});
+
+    // ===== ホーム対象表シートを読み取る =====
+    const homeSheetName = wb.SheetNames.find(n=>n==="ホーム対象表");
+    if(!homeSheetName){ throw new Error("「ホーム対象表」シートが見つかりません"); }
+    const wsHome = wb.Sheets[homeSheetName];
+    const homeData = XLSX.utils.sheet_to_json(wsHome, {header:1, defval:null});
+
+    // ヘッダー行を探す（「スタッフ名」がある行）
+    const hdrRow = homeData.find(r=>r&&r[0]==="スタッフ名");
+    if(!hdrRow){ throw new Error("ホーム対象表のヘッダー行が見つかりません"); }
+    const homeColIdx = {}; // {ホーム名: 列index}
+    AI_HOMES_ORDER.forEach(h=>{ homeColIdx[h]=hdrRow.indexOf(h); });
+
+    // スタッフ→担当ホーム・固定マップを作成
+    const staffHomeMap = {}; // {フルネーム: [ホーム...]}
+    const fixedStaff  = {}; // {ホーム: フルネーム}
+    homeData.forEach(row=>{
+      if(!row||!row[0]||row[0]==="スタッフ名"||String(row[0]).includes("◎=")) return;
+      const name = String(row[0]).trim();
+      const homes = [];
+      AI_HOMES_ORDER.forEach(h=>{
+        const val = row[homeColIdx[h]];
+        if(val==="○"||val==="◎") homes.push(h);
+        if(val==="◎") fixedStaff[h]=name;
+      });
+      if(homes.length>0) staffHomeMap[name]=homes;
+    });
+
+    status.textContent = `ホーム対象表を読み取りました（${Object.keys(staffHomeMap).length}名）`;
+
+    // ===== 集計データから○の日付を取得 =====
+    // CSV名→対象表名の照合
+    const csvNames = Object.keys(agg.byName);
+    const csvToHome = {};
+    const skipped = [];
+    csvNames.forEach(csvN=>{
+      const matched = aiMatchName(csvN, Object.keys(staffHomeMap));
+      csvToHome[csvN] = matched;
+      if(!matched) skipped.push(csvN);
+    });
+
+    // {対象表名姓: {M/D: true}} の可用性マップ
+    const availMap = {}; // {対象表フルネーム: {"6/16":true,...}}
+    csvNames.forEach(csvN=>{
+      const hName = csvToHome[csvN];
+      if(!hName) return;
+      if(!availMap[hName]) availMap[hName]={};
+      agg.dates.forEach(d=>{
+        const k=fmt(d);
+        if(agg.byName[csvN][k]==="○"){
+          availMap[hName][`${d.getMonth()+1}/${d.getDate()}`]=true;
+        }
+      });
+    });
+
+    // ===== 「表」シートに書き込む =====
+    const tableSheetName = wb.SheetNames.find(n=>n==="表");
+    if(!tableSheetName){ throw new Error("「表」シートが見つかりません"); }
+    const wsTable = wb.Sheets[tableSheetName];
+
+    const getV=(r,c)=>{
+      const a=XLSX.utils.encode_cell({r:r-1,c:c-1});
+      return wsTable[a]?wsTable[a].v:null;
+    };
+    const setV=(r,c,v)=>{
+      const a=XLSX.utils.encode_cell({r:r-1,c:c-1});
+      if(!wsTable[a]) wsTable[a]={t:"s",v:""};
+      wsTable[a].t="s"; wsTable[a].v=v; wsTable[a].w=v;
+    };
+    const serialToMD=(s)=>{
+      if(!s)return null;
+      const d=new Date(Math.round((Number(s)-25569)*86400000));
+      d.setTime(d.getTime()+d.getTimezoneOffset()*60000);
+      return `${d.getMonth()+1}/${d.getDate()}`;
+    };
+
+    let written=0;
+
+    AI_WEEK_BLOCKS.forEach((block,wi)=>{
+      for(let di=0;di<7;di++){
+        const col=di+2;
+        const serial=getV(block.dateRow,col);
+        if(!serial)continue;
+        const md=serialToMD(serial);
+        if(!md)continue;
+
+        const assignedToday=new Set();
+
+        AI_HOMES_ORDER.forEach((home,hi)=>{
+          const homeRow=block.homeStart+hi;
+          setV(homeRow,col,""); // クリア
+
+          // 1. ◎固定スタッフ最優先
+          if(fixedStaff[home]){
+            const fixedH=fixedStaff[home];
+            if(!assignedToday.has(fixedH)&&availMap[fixedH]&&availMap[fixedH][md]){
+              setV(homeRow,col,aiGetLast(fixedH));
+              assignedToday.add(fixedH);
+              written++;
+            }
+            return; // 固定ホームは固定スタッフのみ
+          }
+
+          // 2. 担当ホームかつ○かつ未割り当て
+          for(const [hName,homes] of Object.entries(staffHomeMap)){
+            if(assignedToday.has(hName))continue;
+            if(!homes.includes(home))continue;
+            if(Object.values(fixedStaff).includes(hName))continue;
+            if(availMap[hName]&&availMap[hName][md]){
+              setV(homeRow,col,aiGetLast(hName));
+              assignedToday.add(hName);
+              written++;
+              break;
+            }
+          }
+        });
+      }
+    });
+
+    // ダウンロード
+    const outBuf=XLSX.write(wb,{type:"array",bookType:"xlsx"});
+    const blob=new Blob([outBuf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download=`AIシフト表_${fmt(agg.dates[0])}.xlsx`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    let msg=`✅ ${written}件割り当て完了！`;
+    if(skipped.length>0) msg+=` ⚠️ 未照合: ${skipped.join("、")}`;
+    status.textContent=msg;
+    status.style.color="var(--gr)";
+    toast(`${written}件のシフトを割り当てました`,"ok");
+
+  }catch(e){
+    status.textContent="エラー: "+e.message;
+    status.style.color="#c62828";
+    toast("エラー: "+e.message,"err");
+  }
+}
+
+window.addEventListener("load",function(){try{init();}catch(e){console.error(e);}});
+</script>
+</body>
+</html>
